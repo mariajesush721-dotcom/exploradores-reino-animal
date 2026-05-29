@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Exploradores del Reino Animal</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Comic Sans MS', sans-serif;
+}
+
+body{
+background:linear-gradient(180deg,#9be7ff,#d9ffb8,#fff2a8);
+overflow-x:hidden;
+color:#333;
+}
+
+header{
+background:linear-gradient(90deg,#63cdda,#786fa6,#f8c291,#f78fb3);
+padding:40px 20px;
+text-align:center;
+color:white;
+border-bottom-left-radius:40px;
+border-bottom-right-radius:40px;
+box-shadow:0 6px 15px rgba(0,0,0,0.15);
+}
+
+header h1{
+font-size:3rem;
+text-shadow:3px 3px 0 rgba(0,0,0,0.2);
+}
+
+header p{
+margin-top:10px;
+font-size:1.2rem;
+font-weight:bold;
+}
+
+.decoracion{
+margin-top:15px;
+font-size:2rem;
+}
+
+.container{
+width:95%;
+max-width:1300px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:25px;
+margin-bottom:25px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.creditos{
+background:linear-gradient(135deg,#ffeaa7,#fab1a0,#81ecec);
+text-align:center;
+}
+
+.creditos p{
+margin:12px 0;
+font-size:1.1rem;
+}
+
+h2{
+color:#ff6b81;
+margin-bottom:15px;
+}
+
+.flex{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+align-items:center;
+}
+
+input, select, button{
+padding:12px;
+border:none;
+border-radius:15px;
+font-size:1rem;
+}
+
+input, select{
+background:#f2f2f2;
+flex:1;
+}
+
+button{
+background:#ff9f43;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.avatars{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:15px;
+}
+
+.avatar{
+font-size:2rem;
+padding:10px;
+background:#fff3c4;
+border-radius:15px;
+cursor:pointer;
+border:3px solid transparent;
+}
+
+.avatar.active{
+border-color:#ff6b81;
+transform:scale(1.1);
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+}
+
+.stat{
+background:#fff3c4;
+padding:15px;
+border-radius:20px;
+text-align:center;
+font-size:1.1rem;
+}
+
+.progress{
+width:100%;
+height:25px;
+background:#ddd;
+border-radius:20px;
+overflow:hidden;
+margin-top:15px;
+}
+
+.progress-bar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#00c6ff,#00ff88);
+transition:0.3s;
+}
+
+.worlds{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.world{
+background:linear-gradient(180deg,#ffffff,#e9f9ff);
+padding:20px;
+border-radius:25px;
+text-align:center;
+border:4px dashed #6ec6ff;
+}
+
+.world h3{
+margin:10px 0;
+font-size:1.5rem;
+}
+
+.drop-zone{
+min-height:150px;
+padding:15px;
+border-radius:20px;
+background:#f0fbff;
+border:4px dashed #00a8ff;
+margin-top:15px;
+}
+
+.drag-container{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+justify-content:center;
+margin-top:15px;
+}
+
+.drag-item{
+font-size:2rem;
+padding:12px;
+background:#fff1a8;
+border-radius:15px;
+cursor:grab;
+border:3px solid #feca57;
+}
+
+.message{
+margin-top:15px;
+font-weight:bold;
+text-align:center;
+font-size:1.1rem;
+}
+
+.modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.5);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:1000;
+}
+
+.modal-content{
+background:white;
+width:90%;
+max-width:900px;
+max-height:90vh;
+overflow:auto;
+padding:25px;
+border-radius:25px;
+}
+
+.close{
+float:right;
+cursor:pointer;
+font-size:1.5rem;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th, td{
+padding:10px;
+border-bottom:1px solid #ddd;
+text-align:center;
+}
+
+.confetti{
+position:fixed;
+width:10px;
+height:10px;
+border-radius:50%;
+animation:fall 3s linear forwards;
+z-index:9999;
+}
+
+@keyframes fall{
+
+from{
+transform:translateY(-50px) rotate(0deg);
+}
+
+to{
+transform:translateY(100vh) rotate(720deg);
+}
+
+}
+
+@media(max-width:700px){
+
+header h1{
+font-size:2rem;
+}
+
+.drag-item{
+font-size:1.5rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>🌍 Exploradores del Reino Animal 🦁</h1>
+
+<p>Ayuda a cada animal a encontrar su hábitat correcto.</p>
+
+<div class="decoracion">
+🌈 🌳 🐵 🐧 🐬 ⭐ 🌸
+</div>
+
+</header>
+
+<div class="container">
+
+<div class="card creditos">
+
+<h2>🌟 Créditos de la Aplicación 🌟</h2>
+
+<p>👩‍🎓 <strong>Elaborado por:</strong><br>
+Maria Jesus Yances Hernandez</p>
+
+<p>🏫 <strong>Universidad:</strong><br>
+Universidad del Magdalena</p>
+
+<p>📚 <strong>Programa:</strong><br>
+Licenciatura en Educación Infantil</p>
+
+<p>💻 <strong>Asignatura:</strong><br>
+Las TIC como mediación pedagógica en la infancia</p>
+
+<p>👨‍🏫 <strong>Docente:</strong><br>
+Jose Zapata Polo</p>
+
+<p>📅 <strong>Año:</strong><br>
+2026</p>
+
+</div>
+
+<div class="card">
+
+<h2>👦 Registro del Participante</h2>
+
+<div class="flex">
+
+<input type="text" id="nombre" placeholder="Nombre del participante">
+
+<input type="text" id="grupo" placeholder="Curso o grupo">
+
+<select id="participantesGuardados">
+<option value="">Participantes guardados</option>
+</select>
+
+<button onclick="guardarParticipante()">
+Guardar
+</button>
+
+</div>
+
+<div class="avatars" id="avatars"></div>
+
+</div>
+
+<div class="card">
+
+<h2>📊 Panel de Avance</h2>
+
+<div class="stats">
+
+<div class="stat">👤 <span id="pNombre">---</span></div>
+
+<div class="stat">⭐ <span id="pStars">0</span></div>
+
+<div class="stat">🏆 <span id="pPoints">0</span></div>
+
+<div class="stat">🎯 <span id="pHits">0</span></div>
+
+<div class="stat">🔁 <span id="pAttempts">0</span></div>
+
+<div class="stat">🌍 <span id="pWorlds">0/4</span></div>
+
+</div>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>🌟 Mundos de Aprendizaje</h2>
+
+<div class="worlds" id="worldsContainer"></div>
+
+</div>
+
+<div class="card">
+
+<h2>🎓 Propósito Didáctico</h2>
+
+<p>
+Esta aplicación fortalece la motricidad fina,
+la atención,
+la coordinación ojo-mano,
+la clasificación visual
+y el pensamiento lógico
+mediante actividades interactivas de arrastrar y soltar.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>🤖 Asistente Animalia</h2>
+
+<p style="margin-bottom:15px;">
+Haz clic en el chat para hablar con Animalia ✨
+</p>
+
+<script
+src='https://cdn.jotfor.ms/agent/embedjs/019e754d495273ceb2c10a9302d133b9da62/embed.js?autoOpenChatIn=1'>
+</script>
+
+</div>
+
+<div class="card flex">
+
+<button onclick="abrirRanking()">
+🏆 Participantes y Ranking
+</button>
+
+<button onclick="abrirPanelProfe()">
+🔐 Panel Profe
+</button>
+
+</div>
+
+</div>
+
+<div class="modal" id="rankingModal">
+
+<div class="modal-content">
+
+<span class="close"
+onclick="cerrarModal('rankingModal')">
+❌
+</span>
+
+<h2>🏆 Ranking de Participantes</h2>
+
+<div id="rankingContent"></div>
+
+</div>
+
+</div>
+
+<div class="modal" id="profeModal">
+
+<div class="modal-content">
+
+<span class="close"
+onclick="cerrarModal('profeModal')">
+❌
+</span>
+
+<h2>🔐 Panel Docente</h2>
+
+<div id="panelDocente"></div>
+
+</div>
+
+</div>
+
+<script>
+
+const avatars=[
+'🦁','🐵','🐼','🦊','🐰',
+'🦉','🐯','🐸','🌟','🐻'
+];
+
+const mundos=[
+
+{
+id:'oceano',
+nombre:'🌊 Mundo Océano',
+instruccion:'Arrastra los animales marinos.',
+habitat:'oceano',
+animales:['🐠','🐬','🐙','🦀']
+},
+
+{
+id:'selva',
+nombre:'🌴 Mundo Selva',
+instruccion:'Arrastra los animales de la selva.',
+habitat:'selva',
+animales:['🐵','🦜','🐍','🐯']
+},
+
+{
+id:'desierto',
+nombre:'🏜️ Mundo Desierto',
+instruccion:'Arrastra los animales del desierto.',
+habitat:'desierto',
+animales:['🐪','🦂','🦎']
+},
+
+{
+id:'polar',
+nombre:'❄️ Mundo Polar',
+instruccion:'Arrastra los animales polares.',
+habitat:'polar',
+animales:['🐧','🦭','🐻‍❄️']
+}
+
+];
+
+let avatarSeleccionado='🦁';
+
+let participanteActual=null;
+
+let progreso={
+puntos:0,
+estrellas:0,
+aciertos:0,
+intentos:0,
+completados:0
+};
+
+const mensajesPositivos=[
+'¡Muy bien!',
+'¡Excelente!',
+'¡Lo lograste!',
+'¡Animalia está feliz!',
+'¡Sigue así!'
+];
+
+const mensajesAyuda=[
+'Casi, intenta otra vez.',
+'Observa bien el hábitat.',
+'Muy cerca.',
+'¡Tú puedes!'
+];
+
+const avatarContainer=document.getElementById('avatars');
+
+avatars.forEach(a=>{
+
+const div=document.createElement('div');
+
+div.className='avatar';
+
+div.innerText=a;
+
+if(a==='🦁'){
+div.classList.add('active');
+}
+
+div.onclick=()=>{
+
+document.querySelectorAll('.avatar').forEach(x=>{
+x.classList.remove('active');
+});
+
+div.classList.add('active');
+
+avatarSeleccionado=a;
+
+}
+
+avatarContainer.appendChild(div);
+
+});
+
+function guardarParticipante(){
+
+const nombre=document.getElementById('nombre').value;
+
+const grupo=document.getElementById('grupo').value;
+
+if(!nombre || !grupo){
+
+alert('Completa todos los datos');
+
+return;
+
+}
+
+participanteActual={
+
+nombre,
+grupo,
+avatar:avatarSeleccionado,
+...progreso,
+fecha:new Date().toLocaleDateString()
+
+};
+
+let participantes=JSON.parse(localStorage.getItem('participantes')) || [];
+
+participantes.push(participanteActual);
+
+localStorage.setItem(
+'participantes',
+JSON.stringify(participantes)
+);
+
+actualizarSelect();
+
+actualizarPanel();
+
+alert('Participante guardado');
+
+}
+
+function actualizarSelect(){
+
+const select=document.getElementById('participantesGuardados');
+
+select.innerHTML='<option value="">Participantes guardados</option>';
+
+let participantes=JSON.parse(localStorage.getItem('participantes')) || [];
+
+participantes.forEach((p,index)=>{
+
+const option=document.createElement('option');
+
+option.value=index;
+
+option.textContent=`${p.avatar} ${p.nombre}`;
+
+select.appendChild(option);
+
+});
+
+}
+
+function actualizarPanel(){
+
+if(!participanteActual) return;
+
+document.getElementById('pNombre').innerText=
+`${participanteActual.avatar} ${participanteActual.nombre}`;
+
+document.getElementById('pStars').innerText=progreso.estrellas;
+
+document.getElementById('pPoints').innerText=progreso.puntos;
+
+document.getElementById('pHits').innerText=progreso.aciertos;
+
+document.getElementById('pAttempts').innerText=progreso.intentos;
+
+document.getElementById('pWorlds').innerText=
+`${progreso.completados}/4`;
+
+let porcentaje=(progreso.completados/mundos.length)*100;
+
+document.getElementById('progressBar').style.width=
+porcentaje+'%';
+
+}
+
+function crearMundos(){
+
+const container=document.getElementById('worldsContainer');
+
+mundos.forEach(mundo=>{
+
+const card=document.createElement('div');
+
+card.className='world';
+
+card.innerHTML=`
+
+<h3>${mundo.nombre}</h3>
+
+<p>${mundo.instruccion}</p>
+
+<div class="drop-zone"
+data-habitat="${mundo.habitat}">
+
+<h4>${mundo.nombre}</h4>
+
+</div>
+
+<div class="drag-container">
+
+${mundo.animales.map(animal=>`
+
+<div class="drag-item"
+draggable="true"
+data-habitat="${mundo.habitat}">
+
+${animal}
+
+</div>
+
+`).join('')}
+
+</div>
+
+<div class="message"></div>
+
+`;
+
+container.appendChild(card);
+
+});
+
+activarDragDrop();
+
+}
+
+function activarDragDrop(){
+
+const items=document.querySelectorAll('.drag-item');
+
+const zones=document.querySelectorAll('.drop-zone');
+
+items.forEach(item=>{
+
+item.addEventListener('dragstart',e=>{
+
+e.dataTransfer.setData(
+'habitat',
+item.dataset.habitat
+);
+
+e.dataTransfer.setData(
+'emoji',
+item.innerText
+);
+
+item.classList.add('dragging');
+
+});
+
+});
+
+zones.forEach(zone=>{
+
+zone.addEventListener('dragover',e=>{
+e.preventDefault();
+});
+
+zone.addEventListener('drop',e=>{
+
+e.preventDefault();
+
+const habitat=e.dataTransfer.getData('habitat');
+
+const emoji=e.dataTransfer.getData('emoji');
+
+progreso.intentos++;
+
+if(habitat===zone.dataset.habitat){
+
+const animal=document.querySelector('.dragging');
+
+if(animal){
+animal.remove();
+}
+
+zone.innerHTML += `
+<div style="font-size:2rem">
+${emoji}
+</div>
+`;
+
+progreso.puntos+=10;
+
+progreso.aciertos++;
+
+let mensaje=
+mensajesPositivos[
+Math.floor(Math.random()*mensajesPositivos.length)
+];
+
+zone.parentElement.querySelector('.message').innerText=
+mensaje;
+
+sonidoCorrecto();
+
+let restantes=
+zone.parentElement.querySelectorAll('.drag-item').length;
+
+if(restantes===0){
+
+progreso.completados++;
+
+progreso.estrellas+=3;
+
+confetti();
+
+}
+
+}else{
+
+progreso.puntos=
+Math.max(0,progreso.puntos-2);
+
+let mensaje=
+mensajesAyuda[
+Math.floor(Math.random()*mensajesAyuda.length)
+];
+
+zone.parentElement.querySelector('.message').innerText=
+mensaje;
+
+sonidoError();
+
+}
+
+actualizarPanel();
+
+});
+
+});
+
+}
+
+function sonidoCorrecto(){
+
+const audioCtx=
+new(window.AudioContext || window.webkitAudioContext)();
+
+const osc=audioCtx.createOscillator();
+
+osc.type='triangle';
+
+osc.frequency.value=600;
+
+osc.connect(audioCtx.destination);
+
+osc.start();
+
+osc.stop(audioCtx.currentTime+0.15);
+
+}
+
+function sonidoError(){
+
+const audioCtx=
+new(window.AudioContext || window.webkitAudioContext)();
+
+const osc=audioCtx.createOscillator();
+
+osc.type='square';
+
+osc.frequency.value=200;
+
+osc.connect(audioCtx.destination);
+
+osc.start();
+
+osc.stop(audioCtx.currentTime+0.15);
+
+}
+
+function confetti(){
+
+for(let i=0;i<100;i++){
+
+let conf=document.createElement('div');
+
+conf.className='confetti';
+
+conf.style.left=Math.random()*100+'vw';
+
+conf.style.background=
+`hsl(${Math.random()*360},100%,50%)`;
+
+document.body.appendChild(conf);
+
+setTimeout(()=>{
+conf.remove();
+},3000);
+
+}
+
+}
+
+function abrirRanking(){
+
+document.getElementById('rankingModal').style.display='flex';
+
+let participantes=
+JSON.parse(localStorage.getItem('participantes')) || [];
+
+participantes.sort((a,b)=>{
+
+if(b.estrellas!==a.estrellas){
+return b.estrellas-a.estrellas;
+}
+
+if(b.puntos!==a.puntos){
+return b.puntos-a.puntos;
+}
+
+return a.intentos-b.intentos;
+
+});
+
+let html=`
+
+<table>
+
+<tr>
+<th>#</th>
+<th>Avatar</th>
+<th>Nombre</th>
+<th>Grupo</th>
+<th>⭐</th>
+<th>🏆</th>
+<th>🔁</th>
+</tr>
+
+`;
+
+participantes.forEach((p,index)=>{
+
+html+=`
+
+<tr>
+<td>${index+1}</td>
+<td>${p.avatar}</td>
+<td>${p.nombre}</td>
+<td>${p.grupo}</td>
+<td>${p.estrellas}</td>
+<td>${p.puntos}</td>
+<td>${p.intentos}</td>
+</tr>
+
+`;
+
+});
+
+html+='</table>';
+
+document.getElementById('rankingContent').innerHTML=
+html;
+
+}
+
+function abrirPanelProfe(){
+
+const clave=prompt('Ingrese la clave');
+
+if(clave!=='profe123'){
+
+alert('Clave incorrecta');
+
+return;
+
+}
+
+document.getElementById('profeModal').style.display='flex';
+
+let participantes=
+JSON.parse(localStorage.getItem('participantes')) || [];
+
+let html=`
+
+<button onclick="exportarJSON()">
+Exportar JSON
+</button>
+
+<button onclick="exportarCSV()">
+Exportar CSV
+</button>
+
+<button onclick="borrarTodo()">
+Borrar Todo
+</button>
+
+<table>
+
+<tr>
+<th>Avatar</th>
+<th>Nombre</th>
+<th>Grupo</th>
+<th>Puntos</th>
+<th>Estrellas</th>
+<th>Intentos</th>
+</tr>
+
+`;
+
+participantes.forEach(p=>{
+
+html+=`
+
+<tr>
+<td>${p.avatar}</td>
+<td>${p.nombre}</td>
+<td>${p.grupo}</td>
+<td>${p.puntos}</td>
+<td>${p.estrellas}</td>
+<td>${p.intentos}</td>
+</tr>
+
+`;
+
+});
+
+html+='</table>';
+
+document.getElementById('panelDocente').innerHTML=
+html;
+
+}
+
+function exportarJSON(){
+
+let data=localStorage.getItem('participantes');
+
+let blob=new Blob([data],{
+type:'application/json'
+});
+
+let a=document.createElement('a');
+
+a.href=URL.createObjectURL(blob);
+
+a.download='participantes.json';
+
+a.click();
+
+}
+
+function exportarCSV(){
+
+let participantes=
+JSON.parse(localStorage.getItem('participantes')) || [];
+
+let csv=
+'Nombre,Grupo,Puntos,Estrellas,Intentos\n';
+
+participantes.forEach(p=>{
+
+csv+=
+`${p.nombre},${p.grupo},${p.puntos},${p.estrellas},${p.intentos}\n`;
+
+});
+
+let blob=new Blob([csv],{
+type:'text/csv'
+});
+
+let a=document.createElement('a');
+
+a.href=URL.createObjectURL(blob);
+
+a.download='participantes.csv';
+
+a.click();
+
+}
+
+function borrarTodo(){
+
+if(confirm('¿Seguro que deseas borrar todos los datos?')){
+
+localStorage.clear();
+
+location.reload();
+
+}
+
+}
+
+function cerrarModal(id){
+
+document.getElementById(id).style.display='none';
+
+}
+
+actualizarSelect();
+
+crearMundos();
+
+</script>
+
+</body>
+</html>
